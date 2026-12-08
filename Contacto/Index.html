@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contame qué necesitás y me pondré en contacto por correo.">
+    <title>Contacto | Marcelo A. Garassino</title>
+    <link rel="icon" type="image/x-icon" href="../imagenes/icono.png">
+    <link rel="stylesheet" href="../portfolio.css">
+    <link rel="stylesheet" href="./Contacto.css">
+</head>
+<body class="contact-page">
+    <header class="contact-header">
+        <a class="contact-back" href="../index.html">
+            <span aria-hidden="true">&larr;</span> Volver al portfolio
+        </a>
+        <a href="../VerContactos/index.php">
+
+            <img src="../imagenes/icono-blanco.svg" alt="" width="42" height="42">
+        </a>
+    </header>
+
+    <main class="contact-main">
+        <section class="contact-panel" aria-labelledby="contact-title">
+            <div class="contact-intro">
+                <p class="contact-eyebrow">Contacto</p>
+                <h1 id="contact-title">Contame qué necesitás</h1>
+                <p>Elegí el motivo y contame brevemente cómo puedo ayudarte.</p>
+            </div>
+
+            <form id="contact-form" action="./Enviar.php" method="post">
+                <fieldset class="contact-fieldset" aria-describedby="contact-hint">
+                    <legend>¿Sobre qué querés hablar?</legend>
+                    <div class="contact-options">
+                        <label class="contact-choice">
+                            <input type="radio" name="tipo_consulta" value="Proyecto o desarrollo" required>
+                            <span class="contact-choice__content">Proyecto o desarrollo</span>
+                        </label>
+                        <label class="contact-choice">
+                            <input type="radio" name="tipo_consulta" value="Oportunidad laboral" required>
+                            <span class="contact-choice__content">Oportunidad laboral</span>
+                        </label>
+                        <label class="contact-choice">
+                            <input type="radio" name="tipo_consulta" value="Colaboración" required>
+                            <span class="contact-choice__content">Colaboración</span>
+                        </label>
+                        <label class="contact-choice">
+                            <input type="radio" name="tipo_consulta" value="Consulta general" required>
+                            <span class="contact-choice__content">Consulta general</span>
+                        </label>
+                    </div>
+                    <p id="contact-hint" class="contact-hint" aria-live="polite">
+                        Elegí una opción para orientar mejor tu mensaje.
+                    </p>
+                </fieldset>
+
+                <div class="contact-fields">
+                    <div class="contact-field">
+                        <label for="nombre">Nombre y apellido</label>
+                        <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="contact-field">
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                    </div>
+                    <div class="contact-field">
+                        <label for="whatsapp">WhatsApp <span>(opcional)</span></label>
+                        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30"
+                            placeholder="+54 9 ...">
+                    </div>
+                    <div class="contact-field">
+                        <label for="motivo">Tu mensaje</label>
+                        <textarea id="motivo" name="motivo" rows="5" maxlength="5000"
+                            placeholder="¿Qué te gustaría resolver o conversar?" required></textarea>
+                    </div>
+                </div>
+
+                <div class="contact-trap" aria-hidden="true">
+                    <label for="website">Dejá este campo vacío</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <p class="contact-privacy">Usaré tus datos únicamente para responder a tu consulta.</p>
+                <button class="button button-primary contact-submit" type="submit">
+                    Enviar consulta <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+
+            <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+            <p class="contact-fallback">
+                Si preferís, también podés escribirme a
+                <a href="mailto:garassi@gmail.com">garassi@gmail.com</a>.
+            </p>
+        </section>
+    </main>
+
+    <script src="./Contacto.js"></script>
+</body>
+</html>
